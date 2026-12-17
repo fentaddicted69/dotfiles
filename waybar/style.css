@@ -1,0 +1,94 @@
+* {
+    font-family: "Iosevka", monospace;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+window#waybar {
+    background: rgba(30, 30, 30, 0.5);
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+}
+
+/* WORKSPACES */
+
+#workspaces button {
+    min-width: 0;
+    padding: 0 6px;
+    margin: 2px 2px;
+    border-radius: 0;
+    background: transparent;
+}
+
+#workspaces button.active {
+    border-bottom: 2px solid;
+    margin-top: 0.1;
+}
+
+#workspaces button:hover {
+    background: #81869c;
+}
+
+#workspaces button.urgent {
+    background: #7A687F;
+}
+
+/* UNIFORM MODULE SPACING */
+
+#custom-cpucat,
+#pulseaudio,
+#backlight,
+#battery,
+#network,
+#bluetooth,
+#mpris,
+#clock {
+    padding: 0 4px;
+    margin: 0;
+}
+
+/* MODULE-SPECIFIC TWEAKS */
+
+#mpris {
+    font-weight: 700;
+}
+
+#custom-cpucat {
+    font-family: "Waycat";
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+#network {
+	padding: 0 0 0 0px;
+	margin-right: 10px;
+}
+
+/* STATES */
+
+#battery.warning {
+    background: rgba(246, 193, 119, 0.15);
+}
+
+#battery.critical {
+    background: rgba(235, 111, 146, 0.18);
+}
+
+#pulseaudio.muted {
+    opacity: 0.6;
+}
+
+/* TOOLTIPS */
+
+tooltip {
+    background: #111111;
+    border: 1px solid #333333;
+}
+
+tooltip label {
+    color: #e0def4;
+    font-size: 11px;
+}

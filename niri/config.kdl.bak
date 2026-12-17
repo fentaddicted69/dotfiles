@@ -1,0 +1,231 @@
+// Fully Featured Niri Config - Adapted from Hyprland
+// https://niri-wm.github.io/niri/Configuration:-Introduction
+
+// ---------------------------------------------------------
+// INPUT
+// ---------------------------------------------------------
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+        numlock
+    }
+
+    touchpad {
+        natural-scroll
+        tap
+    }
+
+    mouse {
+        // Matches your Hyprland sensitivity = -0.05
+        accel-speed -0.05
+    }
+
+    focus-follows-mouse
+}
+
+// ---------------------------------------------------------
+// MONITORS
+// ---------------------------------------------------------
+// Use `niri msg outputs` to find the exact name if it isn't eDP-1 or DP-1
+output "eDP-1" {
+    mode "1920x1080@144.002"
+    scale 1
+    variable-refresh-rate
+}
+
+environment {
+    XCURSOR_SIZE "24"
+    HYPRCURSOR_SIZE "24"
+}
+
+// ---------------------------------------------------------
+// AUTOSTART
+// ---------------------------------------------------------
+spawn-at-startup "mako"
+spawn-at-startup "waybar"
+spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/dih/Pictures/wallpaper.jpg"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "xwayland-satellite"
+spawn-at-startup "xsettingsd"
+
+
+// Un-comment to disable the hotkey helper pop-up on login
+// hotkey-overlay { skip-at-startup; }
+
+// ---------------------------------------------------------
+// LOOK AND FEEL
+// ---------------------------------------------------------
+// Niri draws borders *around* windows that drop their custom decorations.
+// This makes all apps look uniform.
+prefer-no-csd
+
+// Save screenshots directly to the folder you defined in Hyprland
+screenshot-path "/home/dih/Pictures/Screenshots/Screenshot_%Y-%m-%d_%H-%M-%S.png"
+
+layout {
+    // Matches your gaps_in = 8
+    gaps 8
+
+    center-focused-column "never"
+
+    // These presets allow you to quickly toggle window sizes with Mod+R
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    
+    // Windows open at 50% width by default
+    default-column-width { proportion 0.5; }
+
+    // Disabling focus-ring and relying purely on borders,
+    // exactly how Hyprland handles window outlines.
+    focus-ring {
+        off
+
+    }
+
+    border {
+        width 3
+        active-gradient from="#8aadf4ee" to="#c6a0f6ee" angle=45
+        inactive-color "#181926a1"
+    }
+
+    struts {
+    	left 25
+    	top 25
+    	bottom 25
+    	right 25
+    }
+
+    shadow {
+        on
+        softness 6
+        spread 0
+        offset x=0 y=2
+        color "#0000004a"
+    }
+
+}
+
+// ---------------------------------------------------------
+// BLUR & WINDOW RULES
+// ---------------------------------------------------------
+
+window-rule {
+    // Your Hyprland config had rounding = 0, so we enforce square corners here
+    geometry-corner-radius 1
+    clip-to-geometry true   
+
+    background-effect {
+        blur true
+    }
+}
+
+// Fixes initial sizing bugs for WezTerm (Standard Niri recommendation)
+window-rule {
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+layer-rule {
+	match namespace="^waybar$"
+    background-effect {
+    	blur true
+    }
+}
+
+// ---------------------------------------------------------
+// KEYBINDINGS
+// ---------------------------------------------------------
+binds {
+    // Helpful Niri cheat sheet
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Core System & Apps
+    Mod+M { quit; } // Mapped to your Hyprland exit key
+    Mod+Q { close-window; }
+    Mod+E { spawn "alacritty" "-e" "yazi"; }
+    Mod+Return { spawn "kitty"; }
+    Mod+B { spawn "librewolf"; }
+    
+    // Launcher
+    Mod+D { spawn-sh "rofi -show drun -show-icons"; }
+    Escape { spawn-sh "pkill rofi"; }
+
+    // --- NIRI SPECIFIC WINDOW MANAGEMENT ---
+    // Niri's Overview is a zoomed-out view of all workspaces
+    Mod+O { toggle-overview; }
+    
+    // Floating & Fullscreen
+    Mod+V   { toggle-window-floating; }
+    F11     { fullscreen-window; }
+    Mod+F   { maximize-column; }
+
+    // Tiling adjustments (Hyprland P and J equivalents for Niri's columns)
+    Mod+P { toggle-column-tabbed-display; } 
+    Mod+J { consume-or-expel-window-right; }
+    
+    // Cycle through your preset widths (1/3, 1/2, 2/3)
+    Mod+R { switch-preset-column-width; }
+
+    // Focus Movement (Arrow Keys)
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up    { focus-window-up; }
+    Mod+Down  { focus-window-down; }
+
+    // Move Windows/Columns structurally
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+Up    { move-window-up; }
+    Mod+Ctrl+Down  { move-window-down; }
+
+    // --- WORKSPACES ---
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+    Mod+Shift+0 { move-column-to-workspace 10; }
+
+    // Scroll through workspaces (Mouse Wheel)
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+
+    // --- SCREENSHOTS ---
+        Print { screenshot; } // This is Niri's interactive region tool
+        Mod+Print { screenshot-screen; }
+        Mod+Shift+Print { screenshot-window; }
+        
+    // --- MEDIA & BRIGHTNESS ---
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    
+    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "brightnessctl s 10%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl s 10%-"; }
+
+    XF86AudioPlay  allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioPause allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioNext  allow-when-locked=true { spawn-sh "playerctl next"; }
+    XF86AudioPrev  allow-when-locked=true { spawn-sh "playerctl previous"; }
+}
