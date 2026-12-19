@@ -19,9 +19,10 @@
     "clock"
   ],
   "custom/tab": {
-  "format": "/sātiņ-dīķi",
-  "on-click": "rofi -show drun",	
-},
+      "format": "/sātiņ-dīķi",
+      "on-click": "rofi -show drun",
+      "tooltip": false
+  },
   "niri/workspaces": {
     "format": "{value}",
     "on-click": "activate",
@@ -33,7 +34,7 @@
     "format-paused": " 󰐊 {artist} - {title}",
     "max-length": 37,
     "tooltip": true,
-    "player": "spotify"
+    "player": "drift"
   },
 
   "tray": {
@@ -87,11 +88,17 @@
   },
 
   "battery": {
-    "states": { "warning": 30, "critical": 15 },
+    "states": {
+                "good": 95,
+                "warning": 30,
+                "critical": 15
+            },
+    "tooltip-format": "{timeTo}",        
     "format": "{icon} {capacity}% ",
     "format-charging": "󰂄 {capacity}% ",
     "format-plugged": "󱟦 {capacity}% ",
     "format-full": "󰁹 {capacity}% ",
+    "format-time": "{H}:{m}",
     "format-icons": [
       "󰂎", "󰁺", "󰁻", "󰁼", "󰁽",
       "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"
@@ -104,14 +111,9 @@
       "calendar": {
           "mode": "year",
           "mode-mon-col": 3,
-          "weeks-pos": "right",
           "first-day-of-week": 1,
           "on-scroll": 1,
           "format": {
-              "months":   "<span color='#E6E8F4'><b>{}</b></span>",
-              "days":     "<span color='#8E87B3'><b>{}</b></span>",
-              "weekdays": "<span color='#E3D8AE'><b>{}</b></span>",
-              "weeks":    "<span color='#6A92B8'><b>W{}</b></span>",
               "today":    "<span color='#D4808A'><b><u>{}</u></b></span>"
           }
       },
