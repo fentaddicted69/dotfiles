@@ -1,5 +1,5 @@
 * {
-    font-family: "Iosevka", monospace;
+    font-family: "Iosevka Nerd Font", monospace;
     font-weight: 800;
     font-size: 13px;
 }
@@ -24,7 +24,7 @@ window#waybar {
 
 #workspaces button.active {
     border-bottom: 2px solid;
-    margin-top: 0.1;
+    margin-top: 0.1px;
 }
 
 #workspaces button:hover {
@@ -38,6 +38,7 @@ window#waybar {
 /* UNIFORM MODULE SPACING */
 
 #custom-cpucat,
+#custom-tab,
 #pulseaudio,
 #backlight,
 #battery,
@@ -46,7 +47,6 @@ window#waybar {
 #mpris,
 #clock {
     padding: 0 4px;
-    margin: 0;
 }
 
 /* MODULE-SPECIFIC TWEAKS */
@@ -64,7 +64,7 @@ window#waybar {
 
 #network {
 	padding: 0 0 0 0px;
-	margin-right: 10px;
+	margin-right: 12px;
 }
 
 /* STATES */
@@ -92,3 +92,11 @@ tooltip label {
     color: #e0def4;
     font-size: 11px;
 }
+
+#custom-tab {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: all 200ms ease;
+}
+
