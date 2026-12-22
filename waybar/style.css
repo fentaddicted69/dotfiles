@@ -1,15 +1,24 @@
+@define-color bg    #0D111A; 
+@define-color fg    #CECECE; 
+@define-color blk   #32344a; 
+@define-color red   #f7768e; 
+@define-color grn   #9ece6a; 
+@define-color ylw   #e0af68; 
+@define-color blu   #7aa2f7; 
+@define-color mag   #ad8ee6; 
+@define-color cyn   #0db9d7; 
+@define-color brblk #444b6a; 
+@define-color white #ffffff; 
+
 * {
     font-family: "Iosevka Nerd Font", monospace;
-    font-weight: 800;
-    font-size: 13px;
+    font-weight: bold;
+    font-size: 14px;
 }
 
 window#waybar {
-    background: rgba(30, 30, 30, 0.5);
-    border-radius: 0;
-    margin: 0;
-    padding: 0;
-    min-height: 0;
+    background-color: rgba(13, 17, 26, 0.75);
+    color: @fg;
 }
 
 /* WORKSPACES */
@@ -20,15 +29,12 @@ window#waybar {
     margin: 2px 2px;
     border-radius: 0;
     background: transparent;
+    color: @blu;
 }
 
 #workspaces button.active {
-    border-bottom: 2px solid;
-    margin-top: 0.1px;
-}
-
-#workspaces button:hover {
-    background: #81869c;
+    background: @blu;
+    color: #000000;
 }
 
 #workspaces button.urgent {
@@ -47,26 +53,30 @@ window#waybar {
 #mpris,
 #clock {
     padding: 0 4px;
+    margin: 0;
+    color: @white;
 }
 
 /* MODULE-SPECIFIC TWEAKS */
 
 #mpris {
-    font-weight: 700;
+    color: @grn;
 }
 
 #custom-cpucat {
-    font-family: "Waycat";
+    font-family: "Waycat", monospace;
     font-size: 20px;
     font-weight: bold;
-    color: white;
+    color: @white;
+    padding-left: 8px;
+    padding-right: 8px;
 }
 
 #network {
-	padding: 0 0 0 0px;
-	margin-right: 12px;
+    padding: 0 8px;
+    margin: 0;
+    color: @white;
 }
-
 /* STATES */
 
 #battery.warning {
@@ -94,9 +104,13 @@ tooltip label {
 }
 
 #custom-tab {
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    transition: all 200ms ease;
+    color: @grn;
+    font-size: 15px;
+}
+
+#custom-sep {
+    padding: 0 2px;
+    margin: 0;
+    color: @brblk;
 }
 
