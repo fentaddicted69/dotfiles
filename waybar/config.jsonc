@@ -2,25 +2,30 @@
   "reload_style_on_change": true,
   "layer": "top",
   "position": "top",
-  "spacing": 3,
-  "height": 1,
+  "spacing": 0,
+  "height": 30,
   "margin-top": 0,
   "margin-left": 0,
   "margin-right": 0,
 
-  "modules-left": ["custom/tab", "niri/workspaces","custom/cpucat"],
+  "modules-left": ["custom/tab", "custom/sep", "niri/workspaces", "custom/sep", "custom/cpucat"],
   "modules-right": [
-    "pulseaudio",
-    "backlight",
-    "battery",
-    "network",
-    "bluetooth",
     "mpris",
+    "custom/sep", 
+    "pulseaudio",
+    "custom/sep",
+    "backlight",
+    "custom/sep",
+    "battery",
+    "custom/sep",
+    "network",
+    "custom/sep",
+    "bluetooth",
+    "custom/sep",
     "clock"
   ],
   "custom/tab": {
       "format": "/sātiņ-dīķi",
-      "on-click": "rofi -show drun",
       "tooltip": false
   },
   "niri/workspaces": {
@@ -28,15 +33,13 @@
     "on-click": "activate",
     "sort-by-number": true
   },
-
   "mpris": {
-    "format": "  {artist} - {title}",
-    "format-paused": " 󰐊 {artist} - {title}",
-    "max-length": 37,
-    "tooltip": true,
-    "player": "drift"
-  },
-
+          "format": " {artist} - {title}",
+          "format-paused": "󰐊 {artist} - {title}",
+          "max-length": 45,
+          "tooltip": true,
+          "player": "drift"
+      },
   "tray": {
     "spacing": 6,
   },
@@ -45,32 +48,34 @@
     "return-type": "json",
     "tooltip": true
 },
+"custom/sep": {
+        "format": "/",
+        "interval": "once"
+    },
   "pulseaudio": {
-    "scroll-step": 5,
-    "format": " {icon} {volume}%",
-    "format-muted": "󰝟 muted",
-    "on-click": "kitty -e wiremix",
-    "format-icons": {
-      "default": ["󰕿", "󰖀", "󰕾"],
-      "headphones": "󰋋",
-      "headset": "󰋎"
-    }
+      "scroll-step": 5,
+      "format": "{icon} {volume}%",
+      "format-muted": "󰝟 muted",
+      "on-click": "kitty -e wiremix",
+      "format-icons": {
+          "default": ["󰕿", "󰖀", "󰕾 "],
+          "headphones": "󰋋 ",
+          "headset": "󰋎 "
+      }
   },
-
   "network": {
-          "format": "",
-          "format-wifi": "",
-          "format-ethernet": "",
-          "format-disconnected": "󰤭",
-          "tooltip": true,
-          "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-          "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
-          "tooltip-format-ethernet": "{ifname} ",
-          "tooltip-format-disconnected": "󰖪",
-          "max-length": 50,
-          "on-click": "kitty -e impala",
-      },
-
+      "format": "{icon}",
+      "format-wifi": " ",
+      "format-ethernet": " ",
+      "format-disconnected": "󰤭 ",
+      "tooltip": true,
+      "tooltip-format": "{ifname} via {gwaddr} 󰊗 ",
+      "tooltip-format-wifi": "{essid} ({signalStrength}%)  ",
+      "tooltip-format-ethernet": "{ifname}  ",
+      "tooltip-format-disconnected": "󰖪 ",
+      "max-length": 50,
+      "on-click": "kitty -e impala"
+  },
       "bluetooth": {
       	"format": "",
       	"format-disabled": "",
@@ -83,10 +88,9 @@
 
   "backlight": {
     "device": "intel_backlight",
-    "format": " {icon} {percent}% ",
-    "format-icons": ["󰃞", "󰃟", "󰃠"]
+    "format": " {icon} {percent}%",
+    "format-icons": ["󰃞 ", "󰃟 ", "󰃠 "]
   },
-
   "battery": {
     "states": {
                 "good": 95,
@@ -94,10 +98,10 @@
                 "critical": 15
             },
     "tooltip-format": "{timeTo}",        
-    "format": "{icon} {capacity}% ",
-    "format-charging": "󰂄 {capacity}% ",
-    "format-plugged": "󱟦 {capacity}% ",
-    "format-full": "󰁹 {capacity}% ",
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󱟦 {capacity}%",
+    "format-full": "󰁹 {capacity}%",
     "format-time": "{H}:{m}",
     "format-icons": [
       "󰂎", "󰁺", "󰁻", "󰁼", "󰁽",
@@ -114,7 +118,7 @@
           "first-day-of-week": 1,
           "on-scroll": 1,
           "format": {
-              "today":    "<span color='#D4808A'><b><u>{}</u></b></span>"
+              "today":    "<span color='#9ece6a'><b><u>{}</u></b></span>"
           }
       },
       "actions": {
