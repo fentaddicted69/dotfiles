@@ -145,12 +145,12 @@ binds {
     // Core System & Apps
     Mod+M { quit; } // Mapped to your Hyprland exit key
     Mod+Q { close-window; }
-    Mod+E { spawn "kitty" "-e" "yazi"; }
+    Mod+E { spawn "kitty" "-e" "ranger"; }
     Mod+Return { spawn "kitty"; }
     Mod+B { spawn "librewolf"; }
     
     // Launcher
-    Mod+D { spawn-sh "rofi -show drun -show-icons"; }
+    Mod+D { spawn "fuzzel"; }
 
     // --- NIRI SPECIFIC WINDOW MANAGEMENT ---
     // Niri's Overview is a zoomed-out view of all workspaces
